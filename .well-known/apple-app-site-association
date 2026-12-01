@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["66Z5632AM7.com.guilhermeramalho.nido"],
+        "components": [{ "/": "/nido/join/*", "comment": "Nido (App Store build)" }]
+      },
+      {
+        "appIDs": ["66Z5632AM7.com.guilhermeramalho.nido.dev"],
+        "components": [{ "/": "/nido/dev/join/*", "comment": "Nido Dev (development build)" }]
+      }
+    ]
+  }
+}
