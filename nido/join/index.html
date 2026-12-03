@@ -9,10 +9,11 @@
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="../join.css">
 <script src="config.js"></script>
+<script src="../i18n.js"></script>
 </head>
 <body>
 <main>
-<img class="pio" src="../pio.png" alt="Pío, the Nido chick">
+<img class="pio" id="pio" src="../pio.png" alt="Pío, the Nido chick">
 <h1 id="title">You’re invited to watch a Nido camera</h1>
 <p id="intro">Nido turns a spare phone into a baby monitor. The picture and sound stay on your home Wi-Fi.</p>
 <div class="actions">
@@ -21,7 +22,12 @@
 <a id="open" class="btn secondary" hidden>Already installed? Open in Nido</a>
 <a id="browser" class="link" hidden>Watch in this browser instead</a>
 </div>
-<p class="small">Free · no account · no ads. The camera’s details in this link never reach this website.</p>
+<p class="small" id="footer">Free · no account · no ads. The camera’s details in this link never reach this website.</p>
+<label class="lang">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"></path></svg>
+<span class="sr" id="langLabel">Language</span>
+<select id="lang"></select>
+</label>
 </main>
 <script src="../join.js"></script>
 </body>
