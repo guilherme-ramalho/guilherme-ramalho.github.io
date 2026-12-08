@@ -30,12 +30,18 @@
     return 'en';
   }
 
-  // Campaign tag for App Store Connect: a link like .../nido/?ct=tiktok passes "tiktok" to the store.
+  // Campaign tag: a link like .../nido/?ct=tiktok passes "tiktok" on to both stores (App Store Connect's
+  // campaign, Google Play's utm_source), so it shows up in each store's install sources.
   var ct = 'website';
   var m = /[?&]ct=([a-z0-9_-]{1,40})(?:&|$)/i.exec(window.location.search);
   if (m) ct = m[1].toLowerCase();
-  var store = 'https://apps.apple.com/app/apple-store/id6842879474?pt=129696627&ct=' + ct + '&mt=8';
-  Array.prototype.forEach.call(document.querySelectorAll('a.store'), function (a) { a.href = store; });
+  var stores = {
+    apple: 'https://apps.apple.com/app/apple-store/id6842879474?pt=129696627&ct=' + ct + '&mt=8',
+    google: 'https://play.google.com/store/apps/details?id=com.guilhermeramalho.nido&referrer=utm_source%3D' + ct
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('a.store'), function (a) {
+    a.href = stores[a.getAttribute('data-store')];
+  });
 
   var lang = saved();
   if (!HOME[lang]) lang = browserLang();

@@ -34,7 +34,10 @@ section > h2 { font-size: 28px; margin-bottom: 20px; }
 .hero h1 { font-size: clamp(32px, 8.6vw, 54px); }
 .lead { margin-top: 16px; color: var(--muted); font-size: 18px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 16px; font-weight: 700; font-size: 17px; text-decoration: none; }
-.store { margin-top: 24px; background: var(--ink); color: var(--bg); }
+/* Store buttons: same width side by side, one under the other on narrow screens. */
+.stores { margin: 24px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; width: 100%; max-width: 560px; }
+.store { background: var(--ink); color: var(--bg); padding: 8px 18px; text-align: center; line-height: 1.25; }
+.store svg { flex: none; }
 .store:hover { opacity: 0.92; }
 .store:focus-visible, .lang select:focus-visible, summary:focus-visible, .foot a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .facts { margin-top: 12px; font-size: 14px; color: var(--muted); }
@@ -95,6 +98,7 @@ section > h2 { font-size: 28px; margin-bottom: 20px; }
   section > h2 { font-size: 34px; }
   .hero { grid-template-columns: 1.15fr 0.85fr; align-items: center; text-align: left; margin-top: 40px; gap: 48px; }
   .hero-art { width: 300px; }
+  .hero .stores { margin-left: 0; }
   .promises { grid-template-columns: repeat(3, 1fr); }
   .steps { grid-template-columns: repeat(3, 1fr); gap: 28px; }
   .gallery { margin: 44px 0 0; padding: 0; grid-auto-flow: row; grid-template-columns: repeat(3, 250px); justify-content: center; gap: 48px; overflow: visible; }

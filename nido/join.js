@@ -67,7 +67,7 @@
     }
   }
 
-  // Which store to offer. Nido starts on iPhone only, so Android gets a "coming" note.
+  // Which store to offer: the one for this phone. Without that store link, a "not in the store yet" note.
   var store = isAndroid ? cfg.playStore : cfg.appStore;
   if (store) {
     $('get').href = store;
