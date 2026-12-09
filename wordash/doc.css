@@ -1,0 +1,33 @@
+:root {
+  --bg: #F6F4F1; --surface: #FFFFFF; --ink: #1D2238; --muted: #4D546B; --line: #E6E2DC; --accent: #4A4FB8;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0B0F1C; --surface: #161C2E; --ink: #EDEFF5; --muted: #B9C0D8; --line: #2C3550; --accent: #F4B76A; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 16px/1.5 -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; }
+main { max-width: 440px; min-height: 100vh; margin: 0 auto; padding: 48px 20px 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+img.pio { width: 150px; height: 150px; }
+h1 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; }
+p { margin: 0; color: var(--muted); }
+.actions { align-self: stretch; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.btn { min-height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 0 16px; font-weight: 700; font-size: 17px; text-decoration: none; }
+.primary { background: var(--ink); color: var(--bg); }
+.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.link { min-height: 44px; color: var(--accent); font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.note { background: var(--surface); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+.small { font-size: 13px; margin-top: auto; padding-top: 16px; }
+[hidden] { display: none !important; }
+.lang { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 12px; }
+.lang select { font: inherit; font-weight: 700; border: 0; background: transparent; color: inherit; padding: 8px 4px; min-height: 36px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Text pages (privacy, support). */
+main.doc { max-width: 680px; text-align: left; align-items: stretch; gap: 12px; }
+main.doc h1 { font-size: 30px; }
+main.doc h2 { margin: 18px 0 0; font-size: 19px; }
+main.doc p, main.doc li { color: var(--ink); }
+main.doc ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+main.doc a { color: var(--accent); font-weight: 700; }
+main.doc .muted { color: var(--muted); }
