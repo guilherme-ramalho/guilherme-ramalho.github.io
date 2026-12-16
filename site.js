@@ -1,0 +1,87 @@
+(function () {
+  var TEXTS = {
+    en: {
+      "nav.apps": "Apps",
+      "nav.about": "About",
+      "hero.title": "Simple apps, made with care.",
+      "hero.text": "I'm Guilherme. I build small, private apps for everyday life at home.",
+      "btn.learn": "Learn more",
+      "nido.text": "Turn a spare phone into a private baby monitor.",
+      "nido.facts": "Free · No account · No ads",
+      "wordash.text": "The fast, loud, pass-the-phone word game.",
+      "wordash.facts": "Free · 2 to 8 players · One device",
+      "purio.text": "A fast remote for Android TV and Google TV, and a home screen without ads.",
+      "purio.facts": "Free · No ads · No account",
+      "about.title": "About",
+      "about.text": "I'm a software engineer from Brazil, living in Spain. Outside my day job, I build apps that solve small problems at home. I keep them simple and private: no accounts, no ads and no tracking."
+    },
+    pt: {
+      "nav.apps": "Apps",
+      "nav.about": "Sobre",
+      "hero.title": "Apps simples, feitos com cuidado.",
+      "hero.text": "Sou o Guilherme. Crio apps pequenos e privados para o dia a dia em casa.",
+      "btn.learn": "Saiba mais",
+      "nido.text": "Transforme um celular parado em babá eletrônica privada.",
+      "nido.facts": "Grátis · Sem conta · Sem anúncios",
+      "wordash.text": "O jogo de palavras rápido e barulhento de passar o celular.",
+      "wordash.facts": "Grátis · De 2 a 8 jogadores · Um aparelho",
+      "purio.text": "Um controle rápido para Android TV e Google TV, e uma tela inicial sem anúncios.",
+      "purio.facts": "Grátis · Sem anúncios · Sem conta",
+      "about.title": "Sobre",
+      "about.text": "Sou engenheiro de software, brasileiro, e moro na Espanha. Fora do trabalho, crio apps que resolvem pequenos problemas de casa. Faço todos simples e privados: sem conta, sem anúncios e sem rastreamento."
+    },
+    es: {
+      "nav.apps": "Apps",
+      "nav.about": "Sobre mí",
+      "hero.title": "Apps sencillas, hechas con cuidado.",
+      "hero.text": "Soy Guilherme. Creo apps pequeñas y privadas para el día a día en casa.",
+      "btn.learn": "Más información",
+      "nido.text": "Convierte un móvil que no usas en un vigilabebés privado.",
+      "nido.facts": "Gratis · Sin cuenta · Sin anuncios",
+      "wordash.text": "El juego de palabras rápido y ruidoso de pasarse el móvil.",
+      "wordash.facts": "Gratis · De 2 a 8 jugadores · Un dispositivo",
+      "purio.text": "Un mando rápido para Android TV y Google TV, y una pantalla de inicio sin anuncios.",
+      "purio.facts": "Gratis · Sin anuncios · Sin cuenta",
+      "about.title": "Sobre mí",
+      "about.text": "Soy ingeniero de software, brasileño, y vivo en España. Fuera de mi trabajo, creo apps que resuelven pequeños problemas de casa. Las hago sencillas y privadas: sin cuentas, sin anuncios y sin rastreo."
+    }
+  };
+  var KEY = "lang";
+
+  function pick() {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved && TEXTS[saved]) return saved;
+    var list = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i]).slice(0, 2).toLowerCase();
+      if (TEXTS[code]) return code;
+    }
+    return "en";
+  }
+
+  function apply(lang) {
+    var t = TEXTS[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      var v = t[el.getAttribute("data-t")];
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+    });
+    var nido = document.getElementById("nido-screen");
+    if (nido) nido.src = "img/nido-screen-" + lang + ".webp";
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-lang");
+      try { localStorage.setItem(KEY, lang); } catch (e) {}
+      apply(lang);
+    });
+  });
+
+  var start = pick();
+  if (start !== "en") apply(start);
+})();

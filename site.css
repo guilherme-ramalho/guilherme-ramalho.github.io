@@ -1,0 +1,253 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --ink: #1d1d1f;
+  --ink-2: #6e6e73;
+  --tile: #f5f5f7;
+  --blue: #0071e3;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 48px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, p { margin: 0; }
+h1, h2, .pitch, .hero p { text-wrap: balance; }
+
+/* Top bar */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.nav-in {
+  max-width: 1024px;
+  height: 48px;
+  margin: 0 auto;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-name { font-size: 15px; font-weight: 600; text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 13px; }
+.nav-links > a { text-decoration: none; color: rgba(0, 0, 0, 0.8); }
+.nav-links > a:hover { color: var(--ink); }
+
+.lang { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: #ededf0; }
+.lang button {
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+
+/* Intro */
+.hero {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 112px 22px 88px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(40px, 6.4vw, 64px);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.hero p {
+  margin: 20px auto 0;
+  max-width: 560px;
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.33;
+  letter-spacing: 0.009em;
+  color: var(--ink-2);
+}
+
+/* App tiles */
+.tiles {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: grid;
+  gap: 12px;
+}
+.tile {
+  position: relative;
+  overflow: clip;
+  border-radius: 28px;
+  background: var(--tile);
+  text-align: center;
+  isolation: isolate;
+}
+/* A soft glow in each app's own colour, behind the phone */
+.tile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -260px;
+  width: 760px;
+  height: 620px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  opacity: 0.55;
+}
+.tile-nido { --glow: #f6cf98; }
+.tile-wordash { --glow: #a99cff; }
+.tile-purio { --glow: #8fdde6; }
+
+.tile-head { padding: 56px 24px 40px; }
+.icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 22.5%;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+.tile h2 {
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 1.07;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.pitch {
+  margin: 10px auto 0;
+  max-width: 520px;
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.25;
+  letter-spacing: 0.009em;
+}
+.ctas { margin-top: 22px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  min-width: 112px;
+  padding: 10px 20px;
+  border-radius: 980px;
+  font-size: 17px;
+  line-height: 1.18;
+  text-decoration: none;
+  border: 1px solid var(--blue);
+}
+.btn-store {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 150px;
+  background: var(--blue);
+  color: #fff;
+}
+.btn-store:hover { background: #0077ed; border-color: #0077ed; }
+.more { display: inline-block; margin-top: 18px; font-size: 17px; color: var(--blue); text-decoration: none; }
+.more:hover { text-decoration: underline; }
+.more + .facts { margin-top: 8px; }
+.btn:focus-visible, .more:focus-visible, .lang button:focus-visible, .nav a:focus-visible, .foot a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.facts { margin-top: 16px; font-size: 14px; color: var(--ink-2); }
+
+/* The whole phone sits at the bottom of the tile */
+.tile-media { padding-bottom: 72px; display: flex; justify-content: center; overflow: clip; }
+.phone {
+  width: 300px;
+  height: max-content;
+  padding: 10px;
+  border-radius: 54px;
+  background: #1d1d1f;
+  box-shadow: 0 0 0 1.5px #3a3a3c inset, 0 30px 60px rgba(0, 0, 0, 0.18);
+}
+.phone img { width: 100%; height: auto; border-radius: 44px; }
+
+/* About */
+.about {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 120px 22px 128px;
+  text-align: center;
+}
+.about h2 { font-size: clamp(32px, 4vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: 0; }
+.about p {
+  margin-top: 20px;
+  font-size: clamp(19px, 2vw, 21px);
+  line-height: 1.43;
+  letter-spacing: 0.011em;
+  color: #424245;
+}
+
+/* Footer */
+.foot {
+  background: var(--tile);
+  padding: 28px 22px 36px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.33;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+.foot-links { display: flex; justify-content: center; gap: 28px; margin-bottom: 12px; }
+.foot-links a { font-size: 14px; color: var(--ink); text-decoration: none; }
+.foot-links a:hover { text-decoration: underline; }
+
+@media (max-width: 734px) {
+  .nav-links { gap: 16px; }
+  .hero { padding: 72px 22px 56px; }
+  .tiles { padding: 0; gap: 12px; }
+  .tile { border-radius: 0; }
+  .tile-head { padding: 48px 22px 32px; }
+  .tile-media { padding-bottom: 48px; }
+  .phone { width: 250px; padding: 8px; border-radius: 46px; }
+  .phone img { border-radius: 38px; }
+  .about { padding: 88px 22px 96px; }
+}
+
+@media (max-width: 420px) {
+  .nav-links > a { display: none; }
+}
+
+/* Scroll effect: each phone rises out of the bottom of its tile while the tile
+   scrolls into view, and settles, whole, once the tile's bottom edge is on screen.
+   Pure CSS (scroll-driven animations), runs off the main thread; browsers without
+   support, and anyone who asked for reduced motion, simply see the still phone. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tile-media { view-timeline-name: --media; }
+    .phone {
+      animation: phone-rise linear both;
+      animation-timeline: --media;
+      animation-range: entry 0% entry 100%;
+      will-change: transform;
+    }
+    @keyframes phone-rise {
+      from { transform: translateY(280px) scale(0.9); }
+      to   { transform: translateY(0) scale(1); }
+    }
+  }
+}
