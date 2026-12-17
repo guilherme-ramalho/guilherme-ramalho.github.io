@@ -86,3 +86,39 @@
   var start = pick();
   if (start !== "en") apply(start);
 })();
+
+/* The metal edge of each phone: four straight sides plus rounded corners made of
+   thin strips. Sizes come from the CSS variables on .phone, so it follows the
+   breakpoints by itself. Light comes from the top left. */
+(function () {
+  var STEPS = 8;
+  var far = { x: "calc(var(--w) - var(--r))", y: "calc(var(--h) - var(--r))" };
+  var near = "var(--r)";
+
+  function strip(phone, angle, x, y, length) {
+    var el = document.createElement("i");
+    var light = 0.5 + 0.5 * Math.cos((angle - 215) * Math.PI / 180);
+    el.className = "phone-edge";
+    el.style.setProperty("--a", angle + "deg");
+    el.style.setProperty("--x", x);
+    el.style.setProperty("--y", y);
+    el.style.setProperty("--len", length);
+    el.style.setProperty("--l", (34 + 34 * light).toFixed(1) + "%");
+    phone.appendChild(el);
+  }
+
+  document.querySelectorAll(".phone").forEach(function (phone) {
+    var tall = "calc(var(--h) - 2 * var(--r) + 1px)";
+    var wide = "calc(var(--w) - 2 * var(--r) + 1px)";
+    strip(phone, 0, far.x, "calc(var(--h) / 2)", tall);
+    strip(phone, 90, "calc(var(--w) / 2)", far.y, wide);
+    strip(phone, 180, near, "calc(var(--h) / 2)", tall);
+    strip(phone, 270, "calc(var(--w) / 2)", near, wide);
+
+    var arc = 90 / STEPS;
+    var piece = "calc(var(--r) * " + (2 * Math.tan(arc * Math.PI / 360)).toFixed(4) + " + 1px)";
+    [[0, far.x, far.y], [90, near, far.y], [180, near, near], [270, far.x, near]].forEach(function (c) {
+      for (var i = 0; i < STEPS; i++) strip(phone, c[0] + (i + 0.5) * arc, c[1], c[2], piece);
+    });
+  });
+})();

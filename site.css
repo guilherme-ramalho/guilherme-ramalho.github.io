@@ -105,20 +105,6 @@ h1, h2, .pitch, .hero p { text-wrap: balance; }
   text-align: center;
   isolation: isolate;
 }
-/* A soft glow in each app's own colour, behind the phone */
-.tile::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  bottom: -260px;
-  width: 760px;
-  height: 620px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--glow), transparent);
-  opacity: 0.55;
-}
 .tile-nido { --glow: #f6cf98; }
 .tile-wordash { --glow: #a99cff; }
 .tile-purio { --glow: #8fdde6; }
@@ -174,17 +160,86 @@ h1, h2, .pitch, .hero p { text-wrap: balance; }
 }
 .facts { margin-top: 16px; font-size: 14px; color: var(--ink-2); }
 
-/* The whole phone sits at the bottom of the tile */
-.tile-media { padding-bottom: 72px; display: flex; justify-content: center; overflow: clip; }
-.phone {
-  width: 300px;
-  height: max-content;
-  padding: 10px;
-  border-radius: 54px;
-  background: #1d1d1f;
-  box-shadow: 0 0 0 1.5px #3a3a3c inset, 0 30px 60px rgba(0, 0, 0, 0.18);
+/* The phone: a generic one with real thickness, drawn in CSS 3D.
+   .phone-front is the glass; site.js adds the metal edge (.phone-edge), one small
+   strip per angle, so the corners are round and each strip catches its own light. */
+.tile-stage {
+  --max: 300px;
+  --pad: 72px;                                                  /* space under the phone */
+  --w: min(var(--max), (100vh - var(--pad) - 88px) * 0.477);    /* width; shrinks so the whole phone fits a short window */
+  --b: calc(var(--w) / 30);                                     /* black border around the screen */
+  --r: calc(var(--w) * 0.18);                                   /* corner radius */
+  --d: calc(var(--w) / 10);                                     /* thickness */
+  --h: calc((var(--w) - 2 * var(--b)) * 1304 / 600 + 2 * var(--b));
 }
-.phone img { width: 100%; height: auto; border-radius: 44px; }
+@supports (height: 1svh) {
+  .tile-stage { --w: min(var(--max), (100svh - var(--pad) - 88px) * 0.477); }
+}
+.tile-media {
+  position: relative;
+  padding-bottom: var(--pad);
+  display: flex;
+  justify-content: center;
+  perspective: 1500px;
+}
+/* A soft glow in each app's own colour, behind the phone */
+.tile-media::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -260px;
+  width: 760px;
+  height: 620px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  opacity: 0.55;
+}
+.phone {
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform-origin: 50% 50% calc(var(--d) / -2);
+}
+/* Back of the phone, which also casts the shadow */
+.phone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+  background: #2a2a2d;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+  transform: translateZ(calc(var(--d) * -1));
+}
+.phone-front {
+  position: absolute;
+  inset: 0;
+  padding: var(--b);
+  border-radius: var(--r);
+  background: #111113;
+  box-shadow: 0 0 0 1.5px #55555a inset;
+  overflow: hidden;
+}
+.phone-front img { width: 100%; height: auto; border-radius: calc(var(--r) - var(--b)); }
+.phone-edge {
+  position: absolute;
+  left: calc(var(--d) / -2);
+  top: calc(var(--len) / -2);
+  width: var(--d);
+  height: var(--len);
+  backface-visibility: hidden;
+  transform: translate3d(var(--x), var(--y), calc(var(--d) / -2)) rotateZ(var(--a)) translateX(var(--r)) rotateY(90deg);
+  background: linear-gradient(90deg,
+    hsl(240 3% calc(var(--l) * 0.6)) 0,
+    hsl(240 3% calc(var(--l) * 1.25)) 9%,
+    hsl(240 3% var(--l)) 22%,
+    hsl(240 3% calc(var(--l) * 0.88)) 78%,
+    hsl(240 3% calc(var(--l) * 1.15)) 91%,
+    hsl(240 3% calc(var(--l) * 0.5)) 100%);
+}
 
 /* About */
 .about {
@@ -222,9 +277,7 @@ h1, h2, .pitch, .hero p { text-wrap: balance; }
   .tiles { padding: 0; gap: 12px; }
   .tile { border-radius: 0; }
   .tile-head { padding: 48px 22px 32px; }
-  .tile-media { padding-bottom: 48px; }
-  .phone { width: 250px; padding: 8px; border-radius: 46px; }
-  .phone img { border-radius: 38px; }
+  .tile-stage { --max: 250px; --pad: 48px; }
   .about { padding: 88px 22px 96px; }
 }
 
@@ -232,22 +285,41 @@ h1, h2, .pitch, .hero p { text-wrap: balance; }
   .nav-links > a { display: none; }
 }
 
-/* Scroll effect: each phone rises out of the bottom of its tile while the tile
-   scrolls into view, and settles, whole, once the tile's bottom edge is on screen.
-   Pure CSS (scroll-driven animations), runs off the main thread; browsers without
-   support, and anyone who asked for reduced motion, simply see the still phone. */
+/* Scroll effect: the phone starts leaning and tipped back, as if picked up from a
+   table, then holds its place on screen while it turns upright to face the reader.
+   .tile-stage is taller than the phone by --hold; that extra scroll is the turn.
+   Pure CSS (scroll-driven animations), no work on scroll in JavaScript; browsers
+   without support, and anyone who asked for reduced motion, see the still phone. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .tile-media { view-timeline-name: --media; }
-    .phone {
-      animation: phone-rise linear both;
-      animation-timeline: --media;
-      animation-range: entry 0% entry 100%;
-      will-change: transform;
+    .tile-stage {
+      --hold: 55svh;
+      --media: calc(var(--h) + var(--pad));
+      height: calc(var(--media) + var(--hold));
+      view-timeline-name: --stage;
     }
-    @keyframes phone-rise {
-      from { transform: translateY(280px) scale(0.9); }
-      to   { transform: translateY(0) scale(1); }
+    .tile-media { position: sticky; top: calc(100svh - var(--media)); }
+    .phone, .phone-front::after {
+      animation: phone-turn linear both;
+      animation-timeline: --stage;
+      animation-range: cover calc(var(--media) * 0.72) cover calc(var(--media) + var(--hold) * 0.85);
+    }
+    .phone { will-change: transform; }
+    /* Light sliding across the glass as it turns */
+    .phone-front::after {
+      content: "";
+      position: absolute;
+      inset: -20% -60%;
+      background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.22) 48%, rgba(255, 255, 255, 0.05) 56%, transparent 62%);
+      animation-name: phone-glint;
+    }
+    @keyframes phone-turn {
+      from { transform: translate3d(0, 20px, -320px) rotateX(38deg) rotateY(24deg) rotateZ(-32deg); animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+      to   { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    }
+    @keyframes phone-glint {
+      from { transform: translateX(-35%); }
+      to   { transform: translateX(75%); }
     }
   }
 }
