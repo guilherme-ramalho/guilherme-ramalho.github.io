@@ -70,8 +70,9 @@
     document.querySelectorAll(".lang button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     });
-    var nido = document.getElementById("nido-screen");
-    if (nido) nido.src = "img/nido-screen-" + lang + ".webp";
+    document.querySelectorAll("[data-screen]").forEach(function (img) {
+      img.src = "img/" + img.getAttribute("data-screen") + "-screen-" + lang + ".webp";
+    });
   }
 
   document.querySelectorAll(".lang button").forEach(function (b) {
