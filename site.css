@@ -163,7 +163,7 @@ h1, h2, .pitch, .hero p { text-wrap: balance; }
 /* The phone: a generic one with real thickness, drawn in CSS 3D.
    .phone-front is the glass; site.js adds the metal edge (.phone-edge), one small
    strip per angle, so the corners are round and each strip catches its own light. */
-.tile-stage {
+.tile-stage, .app-stage {
   --max: 300px;
   --pad: 72px;                                                  /* space under the phone */
   --w: min(var(--max), (100vh - var(--pad) - 88px) * 0.477);    /* width; shrinks so the whole phone fits a short window */
@@ -173,7 +173,7 @@ h1, h2, .pitch, .hero p { text-wrap: balance; }
   --h: calc((var(--w) - 2 * var(--b)) * 1304 / 600 + 2 * var(--b));
 }
 @supports (height: 1svh) {
-  .tile-stage { --w: min(var(--max), (100svh - var(--pad) - 88px) * 0.477); }
+  .tile-stage, .app-stage { --w: min(var(--max), (100svh - var(--pad) - 88px) * 0.477); }
 }
 .tile-media {
   position: relative;
@@ -277,7 +277,7 @@ h1, h2, .pitch, .hero p { text-wrap: balance; }
   .tiles { padding: 0; gap: 12px; }
   .tile { border-radius: 0; }
   .tile-head { padding: 48px 22px 32px; }
-  .tile-stage { --max: 250px; --pad: 48px; }
+  .tile-stage, .app-stage { --max: 250px; --pad: 48px; }
   .about { padding: 88px 22px 96px; }
 }
 
@@ -299,23 +299,19 @@ h1, h2, .pitch, .hero p { text-wrap: balance; }
       view-timeline-name: --stage;
     }
     .tile-media { position: sticky; top: calc(100svh - var(--media)); }
-    .phone, .phone-front::after {
-      animation: phone-turn linear both;
+    .tile-media .phone, .tile-media .phone-front::after {
+      animation: phone-turn cubic-bezier(0.4, 0, 0.3, 1) both;
       animation-timeline: --stage;
       animation-range: cover calc(var(--media) * 0.72) cover calc(var(--media) + var(--hold) * 0.85);
     }
-    .phone { will-change: transform; }
+    .tile-media .phone { will-change: transform; }
     /* Light sliding across the glass as it turns */
-    .phone-front::after {
+    .tile-media .phone-front::after {
       content: "";
       position: absolute;
       inset: -20% -60%;
       background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.22) 48%, rgba(255, 255, 255, 0.05) 56%, transparent 62%);
       animation-name: phone-glint;
-    }
-    @keyframes phone-turn {
-      from { transform: translate3d(0, 20px, -320px) rotateX(38deg) rotateY(24deg) rotateZ(-32deg); animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
-      to   { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
     }
     @keyframes phone-glint {
       from { transform: translateX(-35%); }
@@ -323,3 +319,10 @@ h1, h2, .pitch, .hero p { text-wrap: balance; }
     }
   }
 }
+
+/* Shared by the home page (on scroll) and the app pages (once, on load) */
+@keyframes phone-turn {
+  from { transform: translate3d(0, 20px, -320px) rotateX(38deg) rotateY(24deg) rotateZ(-32deg); }
+  to   { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+}
+

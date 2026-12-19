@@ -1,0 +1,37 @@
+/* Wordash in its own colours: the game's blue-to-violet backdrop, Lilita One and
+   the yellow buttons from the game. */
+@font-face { font-family: "Lilita One"; src: url("LilitaOne.ttf") format("truetype"); font-display: swap; }
+
+body { background: linear-gradient(170deg, #1c6bff 0%, #5b5bff 40%, #a24bff 100%); color: #fff; }
+.nav { background: rgba(43, 35, 112, 0.45); border-bottom-color: rgba(255, 255, 255, 0.12); }
+.nav-name, .nav-links > a, .nav-links > a:hover { color: #fff; }
+.lang { background: rgba(255, 255, 255, 0.16); }
+.lang button { color: rgba(255, 255, 255, 0.85); }
+.lang button[aria-pressed="true"] { background: #fff; color: #2b2370; }
+
+.app-hero h1, .shots-sec h2, .shot p {
+  font-family: "Lilita One", var(--font);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.app-hero h1 { text-shadow: 0 5px 0 rgba(43, 35, 112, 0.35); }
+.shots-sec h2 { text-shadow: 0 3px 0 rgba(43, 35, 112, 0.3); }
+.shot p { font-size: 20px; }
+.facts { color: rgba(255, 255, 255, 0.82); }
+.app-wordash { --glow: #d6dcff; }
+
+.btn-store {
+  background: #ffc93c;
+  border-color: #ffc93c;
+  color: #3b2a00;
+  font-weight: 600;
+  box-shadow: 0 5px 0 #c99400;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-store:hover { background: #ffd35c; border-color: #ffd35c; }
+.btn-store:active { transform: translateY(3px); box-shadow: 0 2px 0 #c99400; }
+.btn:focus-visible, .lang button:focus-visible, .nav a:focus-visible, .foot a:focus-visible { outline-color: #fff; }
+
+.shots-sec { background: rgba(30, 20, 110, 0.22); }
+.foot { background: rgba(30, 20, 110, 0.35); color: rgba(255, 255, 255, 0.75); }
+.foot-links a { color: #fff; }

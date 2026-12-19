@@ -1,0 +1,86 @@
+/* App pages (wordash/, purio/): a hero with the phone, then a row of screens.
+   Builds on site.css (nav, buttons, phone, footer). */
+
+.app-hero { position: relative; overflow: clip; padding: 72px 22px 0; text-align: center; }
+.app-hero .icon { width: 96px; height: 96px; margin-bottom: 20px; }
+.app-hero h1 {
+  font-size: clamp(48px, 7vw, 80px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.app-hero .pitch { margin-top: 14px; max-width: 640px; font-size: clamp(21px, 2.6vw, 28px); }
+
+.app-stage { padding-top: 56px; }
+.app-media { position: relative; display: flex; justify-content: center; padding-bottom: var(--pad); perspective: 1500px; }
+.app-media::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -300px;
+  width: 900px;
+  height: 700px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  opacity: 0.55;
+}
+.app-hero { isolation: isolate; }
+.app-wordash { --glow: #a99cff; }
+.app-purio { --glow: #8fdde6; }
+
+/* The hero phone turns upright once, when the page opens */
+@media (prefers-reduced-motion: no-preference) {
+  .app-media .phone { animation: phone-turn 1.6s cubic-bezier(0.2, 0.75, 0.25, 1) 0.15s both; }
+}
+
+/* Screens */
+.shots-sec { background: var(--tile); padding: 96px 0 104px; }
+.shots-sec h2 {
+  margin-bottom: 48px;
+  text-align: center;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+  font-weight: 600;
+}
+.shots {
+  list-style: none;
+  margin: 0;
+  padding: 0 22px 8px;
+  display: flex;
+  gap: 36px;
+  justify-content: safe center;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 22px;
+  scrollbar-width: none;
+}
+.shots::-webkit-scrollbar { display: none; }
+.shot {
+  --w: 230px;
+  --b: calc(var(--w) / 30);
+  --r: calc(var(--w) * 0.18);
+  --d: 0px;
+  --h: calc((var(--w) - 2 * var(--b)) * 1304 / 600 + 2 * var(--b));
+  flex: none;
+  width: var(--w);
+  scroll-snap-align: start;
+  text-align: center;
+}
+.shot .phone::before { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14); }
+.shot p { margin: 22px auto 0; max-width: 220px; font-size: 17px; line-height: 1.3; font-weight: 600; }
+
+.foot-app { margin-bottom: 12px; }
+
+@media (max-width: 734px) {
+  .app-hero { padding-top: 48px; }
+  .app-hero .icon { width: 80px; height: 80px; }
+  .app-stage { padding-top: 40px; }
+  .shots-sec { padding: 72px 0 80px; }
+  .shots-sec h2 { margin-bottom: 36px; }
+  .shots { gap: 24px; justify-content: flex-start; }
+  .shot { --w: 210px; }
+}
+.foot p a { text-decoration: none; }
+.foot p a:hover { text-decoration: underline; }
